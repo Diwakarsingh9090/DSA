@@ -1,0 +1,12 @@
+# Ignore executables
+*.exe
+*.out
+*.o
+*.obj
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore temporary VS Code files
+**/tempCodeRunnerFile.*
+*.code-workspace

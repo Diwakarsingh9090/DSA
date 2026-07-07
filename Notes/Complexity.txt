@@ -1,0 +1,255 @@
+Before writing a single line of code, a strong programmer asks:
+what complexity does my solution need to be?
+
+Before submitting, they ask:
+what is the complexity of what I just wrote?
+
+These two questions — asked and answered correctly — eliminate TLE,
+wrong approaches, and wasted time.
+
+This sheet has every number you need to answer them.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT IS ACCEPTABLE — THE CORE TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A computer does ~10⁸ operations per second.
+Most LeetCode problems have a 1-2 second time limit.
+Target: stay under ~10⁸ operations.
+
+n ≤ 10 → O(n!) ~3.6M ✓
+n ≤ 20 → O(2ⁿ) ~1M ✓
+n ≤ 100 → O(n³) ~1M ✓
+n ≤ 1,000 → O(n²) ~1M ✓
+n ≤ 10,000 → O(n² logn) ~130M ✓ (tight)
+n ≤ 100,000 → O(n logn) ~1.7M ✓
+n ≤ 1,000,000 → O(n) ~1M ✓
+n ≤ 10⁹ → O(logn) ~30 ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATA STRUCTURES — ALL OPERATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+VECTOR / ARRAY
+Access by index O(1)
+Search (unsorted) O(n)
+Search (sorted) O(log n) — binary search
+Insert/delete at end O(1) amortized
+Insert/delete middle O(n)
+Sort O(n log n)
+
+STACK / QUEUE / DEQUE
+Push / pop / peek O(1)
+Search O(n)
+
+PRIORITY QUEUE (heap)
+Push O(log n)
+Pop (remove top) O(log n)
+Peek (top) O(1)
+Build from n elements O(n) — heapify, NOT n insertions
+
+SET / MAP (Red-Black Tree — sorted)
+Insert O(log n)
+Delete O(log n)
+Search / find O(log n)
+lower_bound / upper_bound O(log n)
+Min / Max (begin/rbegin) O(1)
+Iteration in order O(n)
+
+UNORDERED_SET / UNORDERED_MAP (Hash Table)
+Insert O(1) average O(n) worst case
+Delete O(1) average O(n) worst case
+Search / find O(1) average O(n) worst case
+No ordering, no lower_bound
+
+MULTISET / MULTIMAP
+Same as set/map but allows duplicate keys.
+erase(val) removes ALL copies — use erase(find(val)) for one.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SORTING ALGORITHMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+std::sort (introsort) O(n log n) average and worst O(log n) space
+std::stable_sort O(n log n) guaranteed O(n) space
+std::partial_sort O(n log k) sort only first k O(k) space
+std::nth_element O(n) average (quickselect) O(1) space
+
+Counting Sort O(n + k) k = value range O(k) space
+Use when values are small and bounded (e.g. 0 to 1000)
+
+Radix Sort O(d × n) d = number of digits O(n) space
+Rarely needed on LeetCode
+
+Bubble / Insertion / Selection Sort O(n²) — never use in solutions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEARCHING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Linear Search O(n)
+Binary Search O(log n) — array MUST be sorted
+Hash Map Lookup O(1) average
+BST Search O(log n) average O(n) worst (unbalanced)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GRAPH ALGORITHMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+V = vertices (nodes) E = edges
+
+BFS O(V + E) space O(V)
+
+DFS O(V + E) space O(V)
+
+Dijkstra (min-heap) O((V + E) log V) no negative weights
+
+Bellman-Ford O(V × E) handles negative weights
+
+Floyd-Warshall O(V³) all pairs shortest path
+
+Topological Sort (Kahn's BFS) O(V + E)
+
+Topological Sort (DFS) O(V + E)
+
+Union Find (path compression + union by rank)
+Find O(α(n)) ≈ O(1) amortized
+Union O(α(n)) ≈ O(1) amortized
+α is the inverse Ackermann function — effectively constant
+
+Prim's MST (min-heap) O((V + E) log V)
+
+Kruskal's MST (sort edges) O(E log E)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TREE ALGORITHMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+n = number of nodes
+
+DFS traversal (preorder / inorder / postorder) O(n) space O(h)
+
+BFS traversal (level order) O(n) space O(n)
+h = height of tree
+
+Balanced BST operations (set/map in C++) O(log n)
+
+Unbalanced BST operations O(n) worst
+
+Segment Tree
+Build O(n)
+Query (range) O(log n)
+Update (point) O(log n)
+Space O(n)
+
+Fenwick Tree (BIT)
+Build O(n log n) or O(n) with special construction
+Prefix sum query O(log n)
+Point update O(log n)
+Space O(n)
+
+Trie
+Insert O(L) L = length of string
+Search O(L)
+Space O(total characters)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DYNAMIC PROGRAMMING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Complexity = number of states × work per state
+
+1D DP O(n) — dp[i] depends on previous values
+
+2D DP O(n²) — dp[i][j], e.g. LCS, Edit Distance
+
+Interval DP O(n³) — dp[i][j] over all intervals
+
+Bitmask DP O(2ⁿ × n) — n ≤ 20 only
+
+Digit DP O(log n × states)
+
+Space optimization:
+If dp[i] only depends on dp[i-1], reduce O(n) space to O(1).
+If 2D dp[i][j] only depends on previous row, reduce to O(n) space.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STRING ALGORITHMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+n = length of text m = length of pattern
+
+Brute force search O(n × m)
+KMP O(n + m) preprocessing O(m)
+Z-algorithm O(n + m)
+Rabin-Karp (rolling hash) O(n + m) average O(n × m) worst
+Manacher (longest palindrome) O(n)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMMON PATTERNS AND THEIR COMPLEXITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Two Pointers O(n) space O(1)
+Sliding Window O(n) space O(1) to O(k)
+Prefix Sum (build) O(n) space O(n)
+Prefix Sum (query) O(1) after O(n) build
+Binary Search on Answer O(log(range) × check)
+Monotonic Stack O(n) each element pushed/popped once
+Backtracking O(branches^depth) — varies widely
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HOW TO CALCULATE COMPLEXITY — QUICK RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sequential steps → ADD
+O(n) + O(n log n) = O(n log n) — keep the dominant term
+
+Nested loops → MULTIPLY
+O(n) inside O(n) loop = O(n²)
+
+Recursive function:
+T(n) = work at each level × number of levels
+Binary recursion halving input → O(log n) levels → O(n) if O(1) work per level
+T(n) = 2T(n/2) + O(n) → O(n log n) — merge sort
+
+Drop constants and lower-order terms:
+O(3n + 200) → O(n)
+O(n² + n) → O(n²)
+O(n log n + n) → O(n log n)
+
+Common mistake — sorting inside a loop:
+Sorting O(n log n) inside an O(n) loop = O(n² log n), NOT O(n log n)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SPACE COMPLEXITY — QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Recursive call stack O(depth)
+
+Balanced tree DFS O(log n)
+Linear chain DFS O(n) — can stack overflow
+General backtracking O(max depth)
+Hash map / set of n items O(n)
+
+Adjacency list for V,E graph O(V + E)
+
+2D DP table n×m O(n×m) — often reducible to O(n) or O(m)
+
+Trie for n strings length L O(n×L)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK REFERENCE — PRINT THIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+O(1) Hash map lookup, array access, stack/queue ops
+O(log n) Binary search, BST ops, heap push/pop
+O(n) Linear scan, BFS/DFS, two pointers, sliding window
+O(n log n) Sort, Dijkstra, segment tree query × n
+O(n²) Nested loops, naive DP, brute force pairs
+O(n³) Triple nested loops, Floyd-Warshall, interval DP
+O(2ⁿ) Subset enumeration, bitmask DP (n ≤ 20)
+O(n!) Permutations (n ≤ 10)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Knowing complexity is not about memorizing formulas.
+It is about reading your own code and immediately knowing
+whether it will pass — before you even submit.
+
+That skill alone separates beginners from intermediate programmers.
